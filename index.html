@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#C8102E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>SLH Prompt Studio</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--red:#C8102E;--red2:#8f0a20;--ink:#16181D;--mut:#6b7280;--bg:#F4F5F7;--card:#fff;--line:#e5e7eb;--ok:#0e9f6e;--chip:#f1f2f4}
+body.dark{--ink:#ECECF0;--mut:#9aa0a8;--bg:#14161a;--card:#1E2126;--line:#2c313a;--chip:#262b33}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Noto Kufi Arabic',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+button{font-family:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 14px 90px}
+.topbar{position:sticky;top:0;z-index:10;background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 10px #0002}
+.topbar .logo{width:34px;height:34px;border-radius:10px;background:#fff2;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;border:1px solid #fff4}
+.topbar h1{font-size:17px;font-weight:700;flex:1}
+.topbar h1 small{display:block;font-size:11px;font-weight:400;opacity:.85}
+.tbtn{background:#fff2;border:1px solid #fff4;color:#fff;border-radius:9px;padding:6px 10px;font-size:13px;cursor:pointer}
+.hero{padding:22px 4px 6px;text-align:center}
+.hero h2{font-size:20px;margin-bottom:6px}
+.hero p{color:var(--mut);font-size:13.5px;line-height:1.6}
+.ideabox{margin:16px 0 6px}
+.ideabox textarea{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:14px;font-size:16px;font-family:inherit;resize:none;min-height:64px}
+.ideabox textarea:focus{outline:2px solid var(--red);border-color:transparent}
+.cta{display:block;width:100%;margin:10px 0 4px;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px #c8102e44}
+.howto{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.howto summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--ink)}
+.howto p{margin-top:8px;color:var(--mut);font-size:12.5px;line-height:1.7}
+.sec{margin:18px 0}
+.sec h3{font-size:14px;color:var(--mut);margin:0 4px 8px;text-transform:uppercase;letter-spacing:.4px}
+.result{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;white-space:pre-wrap;font-size:13.5px;line-height:1.75}
+.score{display:flex;align-items:center;gap:12px;margin:14px 0}
+.score .ring{width:64px;height:64px;flex:none}
+.score .lbl{font-size:13px;color:var(--mut)}
+.score .lbl b{display:block;font-size:15px;color:var(--ink)}
+.detrow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.qh{font-size:12.5px;color:var(--mut);margin:12px 0 5px;font-weight:700}
+.bar{display:flex;gap:8px;margin-top:14px}
+.btn{flex:1;padding:13px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.btn.o{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.airow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.aibtn{flex:1;min-width:96px;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer}
+.hist{display:flex;flex-direction:column;gap:8px}
+.hitem{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.hitem .t{flex:1;min-width:0}
+.hitem .t b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hitem .t small{color:var(--mut);font-size:11.5px}
+.hitem .del{border:0;background:none;color:var(--mut);font-size:16px;cursor:pointer;padding:4px}
+.tpl{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;cursor:pointer;color:var(--ink);text-align:start;width:100%;font-size:13.5px;font-weight:600}
+.tpl .ic{font-size:18px}
+.tpl small{display:block;font-weight:400;color:var(--mut);font-size:11.5px}
+.tpls{display:flex;flex-direction:column;gap:8px}
+.note{color:var(--mut);font-size:12.5px;text-align:center;margin-top:14px;line-height:1.6}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#16181d;color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;z-index:99;opacity:0;transition:opacity .25s;pointer-events:none;box-shadow:0 4px 16px #0006}
+.toast.show{opacity:1}
+.badge{display:inline-block;background:#c8102e22;color:var(--red);border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700}
+.extra{width:100%;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);padding:10px;font-size:13.5px;font-family:inherit;resize:vertical;min-height:40px}
+.extra:focus{outline:2px solid var(--red);border-color:transparent}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+/* ================= I18N ================= */
+const I18N = {
+ar:{
+  brand:'SLH Prompt Studio', tag:'فكرتك في كلمتين… أمر احترافي لسارة',
+  hero_h:'اكتب فكرتك في كلمتين أو ثلاث', hero_p:'يحوّلها التطبيق فوراً إلى أمر (Prompt) احترافي منظم وفق أفضل الممارسات، ترسله لسارة فتفهم وتنفّذ وترد عليك كالعادة.',
+  idea_ph:'مثال: خطة تدريب حراس المرمى', generate:'أنشئ الأمر ⚡',
+  detected:'المجال المكتشف', change:'تغيير', task:'نوع المهمة',
+  how_h:'كيف يعمل هذا التطبيق؟ (بصراحة)',
+  how_p:'هذا التطبيق لا يحتوي على ذكاء اصطناعي ولا يفهم مثل الإنسان؛ هو محرّك قوالب احترافي: يتعرف على مجال فكرتك من الكلمات المفتاحية، ثم يملأ هيكلاً معتمداً (الدور، الهدف، السياق، القيود، شكل المخرجات، معايير الجودة) بقيم مهنية مناسبة. الذكاء الحقيقي يأتي من سارة عندما ترسل لها الأمر، فهي التي تفهم وتنفذ وتكمل الناقص. إذا كانت فكرتك غامضة، سيطلب الأمر من سارة سؤال توضيح واحد بدل التخمين.',
+  q_tone:'الأسلوب', q_format:'شكل المخرجات', q_length:'الطول', q_outlang:'لغة الإجابة', q_extra:'تفاصيل إضافية (اختياري)', q_extra_ph:'أي معلومة تضيفها تُدرج في سياق الأمر…',
+  copy:'نسخ الأمر', copied:'تم النسخ ✓', share:'إرسال إلى سارة', save:'حفظ', saved:'تم الحفظ',
+  score:'اكتمال الأمر', score_hint:'أضف تفاصيل أو عدّل الاختيارات ليرتفع.',
+  templates:'قوالب جاهزة', history:'الأوامر المحفوظة', no_history:'لا توجد أوامر محفوظة بعد.',
+  confirm_del:'حذف هذا الأمر؟', home:'الرئيسية', newone:'أمر جديد',
+  foot:'يعمل دون إنترنت · لا حاجة لحساب · بياناتك تبقى على هاتفك',
+  install:'ثبّت التطبيق من قائمة المتصفح: إضافة إلى الشاشة الرئيسية',
+  empty:'اكتب فكرتك أولاً',
+  team_pack:'قوالب الفريق المشتركة', export_pack:'تصدير قوالبي كحزمة', import_pack:'استيراد حزمة فريق',
+  pack_ok:'تم استيراد الحزمة ✓', pack_bad:'ملف الحزمة غير صالح', no_export:'لا توجد أوامر محفوظة للتصدير',
+  pack_football:'حزمة كرة القدم والتدريب', pack_club:'حزمة إدارة النادي', pack_general:'حزمة عامة لكل المجالات',
+  t_official:'رسمي', t_friendly:'ودّي', t_motiv:'تحفيزي', t_persuade:'مقنع', t_simple:'بسيط ومباشر',
+  f_bullets:'نقاط مرقمة', f_table:'جدول', f_report:'تقرير منظم', f_plan:'خطة خطوة بخطوة', f_email:'بريد / رسالة',
+  l_short:'قصير', l_mid:'متوسط', l_long:'مفصّل',
+  o_ar:'العربية', o_fr:'الفرنسية', o_en:'الإنجليزية', o_arfr:'عربية + فرنسية',
+},
+fr:{
+  brand:'SLH Prompt Studio', tag:'Votre idée en 2 mots… un prompt pro pour Sara',
+  hero_h:'Écrivez votre idée en 2 ou 3 mots', hero_p:'L\'app la transforme instantanément en un prompt professionnel structuré selon les meilleures pratiques, à envoyer à Sara qui comprend, exécute et vous répond comme d\'habitude.',
+  idea_ph:'Ex. : plan entraînement gardiens', generate:'Générer le prompt ⚡',
+  detected:'Domaine détecté', change:'Changer', task:'Type de tâche',
+  how_h:'Comment ça marche ? (en toute honnêteté)',
+  how_p:'Cette app ne contient pas d\'intelligence artificielle et ne comprend pas comme un humain ; c\'est un moteur de modèles : il repère le domaine de votre idée par mots-clés, puis remplit une structure validée (rôle, objectif, contexte, contraintes, format de sortie, critères de qualité) avec des valeurs professionnelles adaptées. La vraie intelligence vient de Sara quand vous lui envoyez le prompt : c\'est elle qui comprend, exécute et complète. Si votre idée est ambiguë, le prompt demande à Sara une question de clarification au lieu de deviner.',
+  q_tone:'Ton', q_format:'Format de sortie', q_length:'Longueur', q_outlang:'Langue de la réponse', q_extra:'Détails supplémentaires (optionnel)', q_extra_ph:'Toute info ajoutée sera intégrée au contexte du prompt…',
+  copy:'Copier le prompt', copied:'Copié ✓', share:'Envoyer à Sara', save:'Enregistrer', saved:'Enregistré',
+  score:'Complétude du prompt', score_hint:'Ajoutez des détails ou ajustez les choix pour l\'augmenter.',
+  templates:'Modèles prêts', history:'Prompts enregistrés', no_history:'Aucun prompt enregistré.',
+  confirm_del:'Supprimer ce prompt ?', home:'Accueil', newone:'Nouveau prompt',
+  foot:'Fonctionne hors ligne · Aucun compte requis · Vos données restent sur votre téléphone',
+  install:'Installez l\'app depuis le menu du navigateur : Ajouter à l\'écran d\'accueil',
+  empty:'Écrivez d\'abord votre idée',
+  team_pack:'Modèles partagés de l\'équipe', export_pack:'Exporter mes modèles en pack', import_pack:'Importer un pack équipe',
+  pack_ok:'Pack importé ✓', pack_bad:'Fichier de pack invalide', no_export:'Aucun prompt enregistré à exporter',
+  pack_football:'Pack football & coaching', pack_club:'Pack gestion de club', pack_general:'Pack général, tous domaines',
+  t_official:'Formel', t_friendly:'Amical', t_motiv:'Motivant', t_persuade:'Persuasif', t_simple:'Simple et direct',
+  f_bullets:'Points numérotés', f_table:'Tableau', f_report:'Rapport structuré', f_plan:'Plan étape par étape', f_email:'E-mail / message',
+  l_short:'Court', l_mid:'Moyen', l_long:'Détaillé',
+  o_ar:'Arabe', o_fr:'Français', o_en:'Anglais', o_arfr:'Arabe + français',
+}};
+/* ================= DATA ================= */
+const DOMAINS = [
+ {id:'sport', ic:'⚽', ar:'كرة القدم والتدريب', fr:'Football & coaching', role:{ar:'مدرب كرة قدم محترف للفئات الشابة', fr:'entraîneur de football professionnel pour les jeunes'},
+  kw:['كرة','قدم','فوت','تدريب','تمارين','تمرين','مباراة','ماتش','كورة','كوتش','جون','حارس','حراس','مرمى','لاعب','فريق','نادي','أولياء','الأولياء','بطولة','دوري','kora','foot','match','entrainement','training','coach','equipe','club','joueur','joueurs','gardiens','matchs','equipes','entrainements','sport'],
+  defTask:'plan', tone:'t_simple', cons:{ar:'مراعاة الفئة العمرية والسلامة البدنية للاعبين', fr:'tenir compte de la tranche d\'âge et de la sécurité physique des joueurs'}},
+ {id:'marketing', ic:'📣', ar:'تسويق واتصال', fr:'Marketing & communication', role:{ar:'خبير تسويق رقمي ومحتوى', fr:'expert en marketing digital et contenu'},
+  kw:['تسويق','منشور','بوست','اعلان','إعلان','انستغرام','فايسبوك','صفحة','حملة','براند','بوبلي','ريلز','ستوري','marketing','post','pub','publicite','instagram','facebook','campagne','brand','contenu','social','reels','story'],
+  defTask:'write', tone:'t_persuade', cons:{ar:'رسالة متسقة مع الهوية والجمهور المستهدف', fr:'message cohérent avec l\'identité et la cible'}},
+ {id:'sales', ic:'💼', ar:'مبيعات وأعمال', fr:'Ventes & business', role:{ar:'خبير مبيعات وتطوير أعمال', fr:'expert en ventes et développement commercial'},
+  kw:['بيع','مبيعات','عميل','زبون','كليون','صفقة','عرض سعر','تفاوض','vente','client','deal','negociation','offre','devis','commercial','prospect'],
+  defTask:'write', tone:'t_persuade', cons:{ar:'دون مبالغة أو وعود غير واقعية', fr:'sans exagération ni promesses irréalistes'}},
+ {id:'management', ic:'🧭', ar:'إدارة وقيادة', fr:'Management & leadership', role:{ar:'مستشار إدارة وقيادة فرق', fr:'consultant en management et leadership'},
+  kw:['ادارة','إدارة','قيادة','فريق عمل','اجتماع','مشروع','استراتيجية','تنظيم','management','gestion','projet','strategie','reunion','organisation','leadership','equipe'],
+  defTask:'plan', tone:'t_official', cons:{ar:'قرارات قابلة للتنفيذ ضمن الموارد المتاحة', fr:'décisions réalisables avec les ressources disponibles'}},
+ {id:'hr', ic:'👥', ar:'موارد بشرية', fr:'Ressources humaines', role:{ar:'خبير موارد بشرية وتوظيف', fr:'expert en ressources humaines et recrutement'},
+  kw:['توظيف','وظيفة','وظيفي','سيرة','موظف','انتداب','مقابلة','recrutement','emploi','cv','candidat','entretien','rh','personnel','embauche'],
+  defTask:'write', tone:'t_official', cons:{ar:'احترام السرية والتشريع المعمول به', fr:'respect de la confidentialité et de la législation en vigueur'}},
+ {id:'dev', ic:'💻', ar:'برمجيات وتقنية', fr:'Développement & IT', role:{ar:'مهندس برمجيات خبير', fr:'ingénieur logiciel expérimenté'},
+  kw:['تطبيق','موقع','كود','برمجة','اندرويد','apk','انترنت','أنترنت','شبكة','سيرفر','واي فاي','app','application','site','web','code','developpement','android','logiciel','api','bug','internet','wifi','reseau','serveur','hebergement','vpn'],
+  defTask:'plan', tone:'t_simple', cons:{ar:'حلول بسيطة قابلة للصيانة والتطوير', fr:'solutions simples, maintenables et évolutives'}},
+ {id:'education', ic:'🎓', ar:'تعليم وتكوين', fr:'Éducation & formation', role:{ar:'خبير تعليم وتصميم برامج تكوين', fr:'expert en pédagogie et conception de formations'},
+  kw:['تعليم','درس','تكوين','تدريب معلمين','شرح','امتحان','مدرسة','cours','formation','ecole','examen','apprentissage','pedagogie','explication','etude'],
+  defTask:'explain', tone:'t_simple', cons:{ar:'أسلوب تعليمي متدرج من البسيط إلى المعقد', fr:'progression pédagogique du simple au complexe'}},
+ {id:'design', ic:'🎨', ar:'تصميم وإبداع', fr:'Design & création', role:{ar:'مدير فني وخبير هوية بصرية', fr:'directeur artistique et expert en identité visuelle'},
+  kw:['تصميم','شعار','لوقو','الوان','ألوان','غرافيك','بوستر','design','logo','couleurs','graphique','affiche','visuel','maquette'],
+  defTask:'ideas', tone:'t_simple', cons:{ar:'اتساق بصري ووضوح في الرسالة', fr:'cohérence visuelle et clarté du message'}},
+ {id:'finance', ic:'💰', ar:'مالية وقانون', fr:'Finance & juridique', role:{ar:'محلل مالي ومستشار قانوني', fr:'analyste financier et conseiller juridique'},
+  kw:['مالية','ميزانية','قانون','عقد','فاتورة','ضرائب','محاسبة','budget','loi','contrat','contrats','facture','factures','impots','comptabilite','finance','juridique'],
+  defTask:'analyze', tone:'t_official', cons:{ar:'دقة الأرقام والتحفظ المهني في الاستنتاجات', fr:'exactitude des chiffres et prudence professionnelle dans les conclusions'}},
+ {id:'medical', ic:'🩺', ar:'صحة وطب', fr:'Santé & médecine', role:{ar:'خبير صحة وتغذية (معلومات عامة)', fr:'expert santé et nutrition (informations générales)'},
+  kw:['صحة','صحي','طبي','طبيب','دواء','أدوية','مرض','أعراض','تغذية','غذائي','برنامج غذائي','حمية','سعرات','مكملات','وجبات','medical','sante','medecin','medicament','medicaments','maladie','symptome','symptomes','nutrition','alimentaire','alimentation','sain','regime','calories'],
+  defTask:'plan', tone:'t_simple', cons:{ar:'التنبيه بوضوح: المعلومات عامة وليست نصيحة طبية، ويجب استشارة طبيب أو مختص قبل أي قرار صحي', fr:'rappeler clairement : informations générales et non un avis médical — consulter un médecin ou un professionnel de santé avant toute décision'}},
+ {id:'stats', ic:'📈', ar:'إحصاء وبيانات', fr:'Statistiques & données', role:{ar:'محلل إحصائي وبيانات', fr:'statisticien et analyste de données'},
+  kw:['احصاء','إحصاء','احصائيات','إحصائيات','بيانات','اكسل','إكسل','جداول','نسب','معدل','statistique','statistiques','donnees','data','excel','tableur','moyenne','pourcentage','kpi'],
+  defTask:'analyze', tone:'t_official', cons:{ar:'دقة الأرقام وذكر المصادر أو الفرضيات', fr:'exactitude des chiffres, sources ou hypothèses citées'}},
+ {id:'eng', ic:'🏗', ar:'هندسة', fr:'Ingénierie', role:{ar:'مهندس خبير', fr:'ingénieur expérimenté'},
+  kw:['هندسة','مهندس','مخطط','بناء','خرسانة','كهرباء','ميكانيك','مساحة','genie','ingenieur','construction','beton','electricite','mecanique','batiment','chantier'],
+  defTask:'plan', tone:'t_official', cons:{ar:'احترام معايير السلامة والمواصفات المعمول بها', fr:'respect des normes de sécurité et des spécifications en vigueur'}},
+ {id:'social', ic:'🤝', ar:'اجتماعي وجمعيات', fr:'Social & associatif', role:{ar:'خبير عمل اجتماعي وجمعيات', fr:'expert en travail social et associatif'},
+  kw:['اجتماعي','أسرة','عائلة','أطفال','جمعية','تطوع','تضامن','حملة تضامن','campagne solidaire','solidaire','famille','enfants','association','benevolat','communaute','solidarite'],
+  defTask:'plan', tone:'t_friendly', cons:{ar:'احترام الخصوصية والحساسية الاجتماعية', fr:'respect de la vie privée et des sensibilités sociales'}},
+ {id:'general', ic:'✨', ar:'مجال عام', fr:'Général', role:{ar:'خبير محترف في المجال المعني', fr:'expert senior du domaine concerné'},
+  kw:[], defTask:'write', tone:'t_simple', cons:null},
+];
+const TASKS = [
+ {id:'analyze', ic:'📊', ar:'تحليل', fr:'Analyse', dAr:'قدّم تحليلاً منظماً يتضمن نقاط القوة والضعف والفرص، ثم توصيات عملية.', dFr:'Fournis une analyse structurée : points forts, faiblesses, opportunités, puis recommandations concrètes.', fmt:'f_report',
+  kw:['تحليل','حلل','analyse','analyser','audit','تقييم','evaluation']},
+ {id:'plan', ic:'🗺', ar:'خطة أو برنامج', fr:'Plan ou programme', dAr:'ضع خطة عملية واضحة المراحل، بأهداف قابلة للقياس وجدول زمني.', dFr:'Élabore un plan actionnable par étapes, avec objectifs mesurables et calendrier.', fmt:'f_plan',
+  kw:['خطة','برنامج','plan','planning','programme','strategie','استراتيجية','جدول']},
+ {id:'write', ic:'✍', ar:'كتابة محتوى', fr:'Rédaction', dAr:'اكتب محتوى احترافياً جاهزاً للاستخدام والنشر.', dFr:'Rédige un contenu professionnel, prêt à l\'emploi et à publier.', fmt:'f_email',
+  kw:['اكتب','كتابة','منشور','بريد','رسالة','مراسلة','redige','ecris','post','email','mail','message','texte','contenu']},
+ {id:'summarize', ic:'📝', ar:'تلخيص', fr:'Résumé', dAr:'لخّص بدقة مع الحفاظ على الأفكار الأساسية والأرقام المهمة.', dFr:'Résume fidèlement en conservant les idées essentielles et les chiffres clés.', fmt:'f_bullets',
+  kw:['لخص','تلخيص','resume','resumer','synthese']},
+ {id:'compare', ic:'⚖', ar:'مقارنة أو قرار', fr:'Comparaison / décision', dAr:'قارن الخيارات بمعايير واضحة ثم اختم بترشيح مبرّر.', dFr:'Compare les options avec des critères clairs, puis conclus par une recommandation justifiée.', fmt:'f_table',
+  kw:['قارن','مقارنة','compare','comparaison','versus','vs','او','أيهما أفضل']},
+ {id:'ideas', ic:'💡', ar:'أفكار', fr:'Idées', dAr:'اقترح أفكاراً متنوعة وعملية، مرتبة حسب الأولوية وسهولة التنفيذ.', dFr:'Propose des idées variées et réalisables, classées par priorité et facilité de mise en œuvre.', fmt:'f_bullets',
+  kw:['افكار','أفكار','فكرة','idees','idee','brainstorm']},
+ {id:'review', ic:'🔍', ar:'مراجعة وتحسين', fr:'Revue / amélioration', dAr:'راجع العمل بعين خبير: حدد الأخطاء ونقاط الضعف ثم اقترح نسخة محسّنة.', dFr:'Relis le travail en expert : identifie erreurs et faiblesses, puis propose une version améliorée.', fmt:'f_report',
+  kw:['راجع','مراجعة','حسن','تحسين','corrige','revue','ameliore','verifie']},
+ {id:'explain', ic:'🎓', ar:'شرح', fr:'Explication', dAr:'اشرح بأسلوب تعليمي واضح، بأمثلة وتدرّج من البسيط إلى المعقد.', dFr:'Explique avec une pédagogie claire, des exemples, et une progression du simple au complexe.', fmt:'f_bullets',
+  kw:['اشرح','شرح','علمني','explique','explication','apprends','comprendre']},
+];
+const TEMPLATES = [
+ {id:'tp1', ic:'⚽', ar:'خطة تدريب أسبوعية لفريق شبان', fr:'Plan entraînement hebdo jeunes', idea:{ar:'خطة تدريب أسبوعية فريق أقل من 13 سنة', fr:'plan entrainement hebdomadaire U13'}, domain:'sport', task:'plan'},
+ {id:'tp2', ic:'📊', ar:'تحليل مباراة', fr:'Analyse de match', idea:{ar:'تحليل مباراة الفريق الأخيرة', fr:'analyse du dernier match'}, domain:'sport', task:'analyze'},
+ {id:'tp3', ic:'📣', ar:'منشور شبكات اجتماعية', fr:'Post réseaux sociaux', idea:{ar:'منشور اعلاني لصفحة النادي', fr:'post publicitaire page du club'}, domain:'marketing', task:'write'},
+ {id:'tp4', ic:'💼', ar:'بريد متابعة لعميل', fr:'E-mail de relance client', idea:{ar:'بريد متابعة لعميل متردد', fr:'email relance client indecis'}, domain:'sales', task:'write'},
+ {id:'tp5', ic:'👥', ar:'وصف وظيفي', fr:'Fiche de poste', idea:{ar:'وصف وظيفي لمنصب شاغر', fr:'fiche de poste vacant'}, domain:'hr', task:'write'},
+ {id:'tp6', ic:'💻', ar:'خطة مشروع تطبيق', fr:'Plan de projet applicatif', idea:{ar:'خطة تطوير تطبيق جديد', fr:'plan developpement nouvelle app'}, domain:'dev', task:'plan'},
+ {id:'tp7', ic:'📝', ar:'تقرير مباراة', fr:'Rapport de match', idea:{ar:'تقرير مباراة مع إحصائيات اللاعبين', fr:'rapport de match avec statistiques joueurs'}, domain:'sport', task:'write', pack:'football'},
+ {id:'tp8', ic:'👨‍👩‍👦', ar:'مراسلة أولياء الأمور', fr:'Communication parents', idea:{ar:'مراسلة أولياء الأمور حول تقدم أبنائهم', fr:'message aux parents sur les progres de leurs enfants'}, domain:'sport', task:'write', pack:'football'},
+ {id:'tp9', ic:'🎬', ar:'سيناريو فيديو تحليل', fr:'Script vidéo d\'analyse', idea:{ar:'سيناريو فيديو تحليل أداء الفريق', fr:'script video analyse performance equipe'}, domain:'sport', task:'write', pack:'football'},
+ {id:'tp10', ic:'🏟', ar:'مراسلة أعضاء النادي', fr:'Courrier aux membres du club', idea:{ar:'مراسلة رسمية لأعضاء النادي', fr:'courrier officiel aux membres du club'}, domain:'management', task:'write', pack:'club'},
+ {id:'tp11', ic:'📅', ar:'تنظيم تظاهرة رياضية', fr:'Organisation d\'un événement sportif', idea:{ar:'خطة تنظيم تظاهرة رياضية للنادي', fr:'plan organisation evenement sportif du club'}, domain:'management', task:'plan', pack:'club'},
+ {id:'tp12', ic:'🥗', ar:'برنامج غذائي صحي', fr:'Programme alimentaire équilibré', idea:{ar:'برنامج غذائي صحي متوازن', fr:'programme alimentaire sain et equilibre'}, domain:'medical', task:'plan', pack:'general'},
+ {id:'tp13', ic:'📈', ar:'تحليل إحصائيات', fr:'Analyse de statistiques', idea:{ar:'تحليل إحصائيات الأداء واستخراج الدروس', fr:'analyse des statistiques de performance et enseignements'}, domain:'stats', task:'analyze', pack:'general'},
+ {id:'tp14', ic:'🤝', ar:'حملة تضامنية لجمعية', fr:'Campagne solidaire associative', idea:{ar:'خطة حملة تضامنية لجمعية', fr:'plan campagne solidaire association'}, domain:'social', task:'plan', pack:'general'},
+ {id:'tp15', ic:'🏗', ar:'جدولة مشروع هندسي', fr:'Planification de chantier', idea:{ar:'جدولة مراحل مشروع هندسي', fr:'planification phases projet ingenierie'}, domain:'eng', task:'plan', pack:'general'},
+];
+const PACK_OF = {tp1:'football', tp2:'football', tp7:'football', tp8:'football', tp9:'football', tp10:'club', tp11:'club'};
+/* ================= STATE ================= */
+const APP_VERSION = '1.0';
+const COPYRIGHT = '© 2026 SH · v' + APP_VERSION;
+const $ = s => document.querySelector(s);
+let LANG = localStorage.getItem('slhps_lang') || 'ar';
+let THEME = localStorage.getItem('slhps_theme') || 'auto';
+let VIEW = {v:'home'};
+let W = null; // {idea, domain, task, tone, format, length, outlang, extra, prompt}
+const tr = k => (I18N[LANG] && I18N[LANG][k]) || k;
+const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function applyTheme(){
+  const dark = THEME === 'dark' || (THEME === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.body.classList.toggle('dark', dark);
+  document.querySelector('meta[name=theme-color]').content = dark ? '#14161a' : '#C8102E';
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+function setLang(l){ LANG = l; localStorage.setItem('slhps_lang', l); document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr'; if (W && W.prompt) rebuild(); render(); }
+function setTheme(){ THEME = THEME === 'dark' ? 'light' : 'dark'; localStorage.setItem('slhps_theme', THEME); applyTheme(); }
+function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1800); }
+/* ================= HISTORY ================= */
+function hist(){ try { return JSON.parse(localStorage.getItem('slhps_hist') || '[]'); } catch(e){ return []; } }
+function histSave(item){ const h = hist(); h.unshift(item); localStorage.setItem('slhps_hist', JSON.stringify(h.slice(0, 50))); }
+function histDel(id){ localStorage.setItem('slhps_hist', JSON.stringify(hist().filter(x => x.id !== id))); render(); }
+function teamPack(){ try { return JSON.parse(localStorage.getItem('slhps_pack') || '[]'); } catch(e){ return []; } }
+function exportPack(){
+  const items = hist().map(x => ({title:x.title, idea:x.idea, domain:x.domain, task:x.task}));
+  if (!items.length){ toast(tr('no_export')); return; }
+  const blob = new Blob([JSON.stringify({pack:'slh-prompt-studio', v:1, items}, null, 1)], {type:'application/json'});
+  const f = new File([blob], 'slh-prompt-pack.json', {type:'application/json'});
+  if (navigator.canShare && navigator.canShare({files:[f]})) navigator.share({files:[f]}).catch(() => {});
+  else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'slh-prompt-pack.json'; document.body.appendChild(a); a.click(); document.body.removeChild(a); }
+}
+function importPack(ev){
+  const f = ev.target.files && ev.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { try {
+    const j = JSON.parse(r.result);
+    const items = (j.items || []).filter(x => x && x.idea && x.domain && x.task).map(x => ({title:String(x.title || x.idea).slice(0, 80), idea:String(x.idea), domain:String(x.domain), task:String(x.task)}));
+    if (!items.length) throw 0;
+    localStorage.setItem('slhps_pack', JSON.stringify(items.slice(0, 50)));
+    toast(tr('pack_ok')); render();
+  } catch(e){ toast(tr('pack_bad')); } };
+  r.readAsText(f); ev.target.value = '';
+}
+/* ================= ENGINE ================= */
+function norm(s){ return ' ' + String(s || '').toLowerCase().replace(/[إأآ]/g, 'ا').replace(/[éèêë]/g, 'e').replace(/[àâ]/g, 'a').replace(/[ç]/g, 'c').replace(/[ûù]/g, 'u').replace(/[îï]/g, 'i').replace(/[ô]/g, 'o') + ' '; }
+function kwHits(n, kws){ let sc = 0; kws.forEach(k => { const kk = norm(k).trim(); if (kk && n.includes(' ' + kk + ' ')) sc++; }); return sc; }
+function detectDomain(idea){
+  const n = norm(idea); let best = null, bs = 0;
+  DOMAINS.forEach(d => { const sc = kwHits(n, d.kw); if (sc > bs){ bs = sc; best = d; } });
+  return best || DOMAINS.find(d => d.id === 'general');
+}
+function detectTask(idea, domain){
+  const n = norm(idea); let best = null, bs = 0;
+  TASKS.forEach(t => { const sc = kwHits(n, t.kw); if (sc > bs){ bs = sc; best = t; } });
+  return best || TASKS.find(t => t.id === domain.defTask);
+}
+function startFromIdea(idea, forceDomain, forceTask){
+  const d = forceDomain ? DOMAINS.find(x => x.id === forceDomain) : detectDomain(idea);
+  const t = forceTask ? TASKS.find(x => x.id === forceTask) : detectTask(idea, d);
+  W = {idea, domain:d.id, task:t.id, tone:d.tone, format:t.fmt, length:'l_mid', outlang: LANG === 'ar' ? 'o_ar' : 'o_fr', extra:'', prompt:''};
+  rebuild(); VIEW = {v:'result'}; render();
+}
+function rebuild(){
+  const d = DOMAINS.find(x => x.id === W.domain), t = TASKS.find(x => x.id === W.task);
+  W.prompt = genPrompt(d, t);
+}
+function genPrompt(d, t){
+  const tone = tr(W.tone), fmt = tr(W.format), len = tr(W.length), ol = tr(W.outlang);
+  const extra = (W.extra || '').trim();
+  const L = [];
+  if (LANG === 'ar'){
+    L.push('الدور', 'تصرّفي بصفة ' + d.role.ar + ' بخبرة مهنية عالية.', '');
+    L.push('المهمة', t.dAr, 'الهدف: ' + W.idea, '');
+    L.push('السياق');
+    if (extra) L.push(extra); else L.push('(لم تُضف تفاصيل — اعتمدي على خبرتك المهنية، واطلبي مني توضيحاً إذا لزم.)');
+    L.push('');
+    L.push('القيود');
+    if (d.cons) L.push('- ' + d.cons.ar);
+    L.push('- دون معلومات مختلقة؛ إذا نقصت معلومة جوهرية اطرحي سؤالاً واحداً قبل الإجابة.', '');
+    L.push('شكل المخرجات المطلوب', '- التنسيق: ' + fmt, '- الطول: ' + len, '- الأسلوب: ' + tone, '- لغة الإجابة: ' + ol, '');
+    L.push('فحص الجودة', '- إجابة دقيقة وعملية قابلة للتطبيق فوراً.', '- أمثلة واقعية عند الحاجة.', '- تنظيم واضح بعناوين وفقرات قصيرة.', '');
+    L.push('ما سأستلمه منك', '- إجابة منظمة حسب الشكل المطلوب أعلاه.', '- ملخص قصير في النهاية لما أنجزتِه.', '- أي فرضيات اعتمدتِها، مذكورة بوضوح.');
+  } else {
+    L.push('RÔLE', 'Agis en tant que ' + d.role.fr + ' avec une expertise professionnelle élevée.', '');
+    L.push('MISSION', t.dFr, 'Objectif : ' + W.idea, '');
+    L.push('CONTEXTE');
+    if (extra) L.push(extra); else L.push('(aucun détail ajouté — appuie-toi sur ton expertise et pose-moi une question si nécessaire.)');
+    L.push('');
+    L.push('CONTRAINTES');
+    if (d.cons) L.push('- ' + d.cons.fr);
+    L.push('- aucune information inventée ; s\'il manque une donnée essentielle, pose UNE question avant de répondre.', '');
+    L.push('FORMAT DE SORTIE SOUHAITÉ', '- Format : ' + fmt, '- Longueur : ' + len, '- Ton : ' + tone, '- Langue de la réponse : ' + ol, '');
+    L.push('CONTRÔLE QUALITÉ', '- Réponse précise et directement applicable.', '- Exemples concrets si nécessaire.', '- Structure claire avec titres et paragraphes courts.', '');
+    L.push('CE QUE JE RECEVRAI', '- Une réponse structurée selon le format demandé ci-dessus.', '- Un court résumé final de ce qui a été fait.', '- Les hypothèses éventuelles, clairement indiquées.');
+  }
+  return L.join('\n');
+}
+function scoreOf(){
+  let s = 55; // idea + role + task + structure
+  if ((W.extra || '').trim()) s += 20;
+  if (W.domain !== 'general') s += 10;
+  if (W.tone) s += 5; if (W.format) s += 5; if (W.length) s += 5;
+  return Math.min(100, s);
+}
+function ringSvg(pct){
+  const r = 26, c = 2 * Math.PI * r, off = c * (1 - pct / 100);
+  const col = pct >= 80 ? 'var(--ok)' : pct >= 60 ? '#d97706' : 'var(--red)';
+  return `<svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${pct}%</text></svg>`;
+}
+/* ================= RENDER ================= */
+function topbar(){
+  return `<div class="topbar"><div class="logo">S</div><h1>${tr('brand')}<small>${tr('tag')}</small></h1>
+    <button class="tbtn" onclick="setTheme()">${document.body.classList.contains('dark') ? '☀' : '🌙'}</button>
+    <button class="tbtn" onclick="setLang('${LANG === 'ar' ? 'fr' : 'ar'}')">${LANG === 'ar' ? 'FR' : 'ع'}</button></div>`;
+}
+function render(){
+  applyTheme();
+  const app = $('#app');
+  if (VIEW.v === 'result') return renderResult(app);
+  return renderHome(app);
+}
+function packSections(){
+  const groups = [['football', tr('pack_football')], ['club', tr('pack_club')], ['general', tr('pack_general')]];
+  const packOf = id => PACK_OF[id] || 'general';
+  const btn = (ic, label, sub, onclick) => `<button class="tpl" onclick="${onclick}"><span class="ic">${ic}</span><span>${esc(label)}<small>${esc(sub)}</small></span></button>`;
+  let out = '';
+  groups.forEach(([gid, label]) => {
+    const items = TEMPLATES.filter(t => packOf(t.id) === gid);
+    if (!items.length) return;
+    out += `<div class="sec"><h3>${label}</h3><div class="tpls">${items.map(t => btn(t.ic, LANG === 'ar' ? t.ar : t.fr, domainName(t.domain) + ' · ' + taskName(t.task), `startTemplate('${t.id}')`)).join('')}</div></div>`;
+  });
+  const tp = teamPack();
+  if (tp.length) out += `<div class="sec"><h3>${tr('team_pack')}</h3><div class="tpls">${tp.map((t, i) => btn('🤝', t.title, domainName(t.domain) + ' · ' + taskName(t.task), `startTeam(${i})`)).join('')}</div></div>`;
+  return out;
+}
+function startTeam(i){ const t = teamPack()[i]; if (!t) return; startFromIdea(t.idea, t.domain, t.task); }
+function renderHome(app){
+  const h = hist();
+  app.innerHTML = topbar() + `<div class="wrap">
+    <div class="hero"><h2>${tr('hero_h')}</h2><p>${tr('hero_p')}</p></div>
+    <div class="ideabox"><textarea id="idea" rows="2" placeholder="${tr('idea_ph')}"></textarea></div>
+    <button class="cta" onclick="go()">${tr('generate')}</button>
+    <details class="howto"><summary>${tr('how_h')}</summary><p>${tr('how_p')}</p></details>
+    ${packSections()}
+    <div class="bar"><button class="btn o" onclick="exportPack()">⇪ ${tr('export_pack')}</button><button class="btn o" onclick="document.getElementById('impf').click()">⇩ ${tr('import_pack')}</button></div>
+    <input type="file" id="impf" accept=".json,application/json" style="display:none" onchange="importPack(event)">
+    <div class="sec"><h3>${tr('history')}</h3>${h.length ? `<div class="hist">${h.map(x => `<div class="hitem" onclick="openHist('${x.id}')"><div class="t"><b>${esc(x.title)}</b><small>${esc(domainName(x.domain))} · ${esc(taskName(x.task))} · ${x.date}</small></div><button class="del" onclick="event.stopPropagation();if(confirm(tr('confirm_del')))histDel('${x.id}')">✕</button></div>`).join('')}</div>` : `<div class="note">${tr('no_history')}</div>`}</div>
+    <div class="note">${tr('install')}<br>${tr('foot')}<br><br>${COPYRIGHT}</div></div>`;
+}
+function domainName(id){ const d = DOMAINS.find(x => x.id === id); return d ? (LANG === 'ar' ? d.ar : d.fr) : id; }
+function taskName(id){ const t = TASKS.find(x => x.id === id); return t ? (LANG === 'ar' ? t.ar : t.fr) : id; }
+function go(){
+  const v = ($('#idea').value || '').trim();
+  if (!v){ toast(tr('empty')); return; }
+  startFromIdea(v);
+}
+function startTemplate(id){
+  const t = TEMPLATES.find(x => x.id === id); if (!t) return;
+  startFromIdea(t.idea[LANG] || t.idea.fr, t.domain, t.task);
+}
+function chipRow(label, items, cur, fn){
+  return `<div class="qh">${label}</div><div class="detrow">${items.map(([k, l]) => `<button class="chip ${k === cur ? 'on' : ''}" onclick="${fn}('${k}')">${esc(l)}</button>`).join('')}</div>`;
+}
+function renderResult(app){
+  const pct = scoreOf();
+  const tones = [['t_official', tr('t_official')], ['t_friendly', tr('t_friendly')], ['t_motiv', tr('t_motiv')], ['t_persuade', tr('t_persuade')], ['t_simple', tr('t_simple')]];
+  const fmts = [['f_bullets', tr('f_bullets')], ['f_table', tr('f_table')], ['f_report', tr('f_report')], ['f_plan', tr('f_plan')], ['f_email', tr('f_email')]];
+  const lens = [['l_short', tr('l_short')], ['l_mid', tr('l_mid')], ['l_long', tr('l_long')]];
+  const ols = [['o_ar', tr('o_ar')], ['o_fr', tr('o_fr')], ['o_en', tr('o_en')], ['o_arfr', tr('o_arfr')]];
+  const t = TASKS.find(x => x.id === W.task);
+  app.innerHTML = topbar() + `<div class="wrap">
+    <div style="padding-top:14px"><span class="badge">${esc(domainName(W.domain))}</span> <span class="badge" style="background:#6b728022;color:var(--mut)">${esc(taskName(W.task))}</span></div>
+    <div class="score">${ringSvg(pct)}<div class="lbl"><b>${tr('score')}</b>${tr('score_hint')}</div></div>
+    <div class="result" id="pres">${esc(W.prompt)}</div>
+    ${chipRow(tr('detected') + ' — ' + tr('change'), DOMAINS.map(d => [d.id, d.ic + ' ' + (LANG === 'ar' ? d.ar : d.fr)]), W.domain, 'setDom')}
+    ${chipRow(tr('task'), TASKS.map(x => [x.id, x.ic + ' ' + (LANG === 'ar' ? x.ar : x.fr)]), W.task, 'setTask')}
+    ${chipRow(tr('q_tone'), tones, W.tone, 'setOpt(\'tone\'')}
+    ${chipRow(tr('q_format'), fmts, W.format, 'setOpt(\'format\'')}
+    ${chipRow(tr('q_length'), lens, W.length, 'setOpt(\'length\'')}
+    ${chipRow(tr('q_outlang'), ols, W.outlang, 'setOpt(\'outlang\'')}
+    <div class="qh">${tr('q_extra')}</div>
+    <textarea class="extra" rows="2" placeholder="${tr('q_extra_ph')}" oninput="W.extra=this.value;rebuild();refreshPrompt()">${esc(W.extra || '')}</textarea>
+    <div class="bar"><button class="btn" onclick="copyPrompt()">📋 ${tr('copy')}</button><button class="btn o" onclick="sharePrompt()">📤 ${tr('share')}</button></div>
+    <div class="airow">
+      <button class="aibtn" onclick="openAI('https://chatgpt.com/')">ChatGPT</button>
+      <button class="aibtn" onclick="openAI('https://claude.ai/new')">Claude</button>
+      <button class="aibtn" onclick="openAI('https://gemini.google.com/app')">Gemini</button>
+    </div>
+    <div class="bar"><button class="btn o" onclick="saveCurrent()">💾 ${tr('save')}</button><button class="btn o" onclick="VIEW={v:'home'};render()">＋ ${tr('newone')}</button></div></div>`;
+}
+function refreshPrompt(){ const el = $('#pres'); if (el) el.textContent = W.prompt; const sc = $('.score'); if (sc) sc.outerHTML = scoreHtml(); }
+function scoreHtml(){ const pct = scoreOf(); return `<div class="score">${ringSvg(pct)}<div class="lbl"><b>${tr('score')}</b>${tr('score_hint')}</div></div>`; }
+function setDom(id){ W.domain = id; rebuild(); render(); }
+function setTask(id){ W.task = id; const t = TASKS.find(x => x.id === id); W.format = t.fmt; rebuild(); render(); }
+function setOpt(k){ return function(id){ W[k] = id; rebuild(); render(); }; }
+function copyPrompt(){
+  const done = () => toast(tr('copied'));
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(W.prompt).then(done).catch(() => fallbackCopy(done));
+  else fallbackCopy(done);
+}
+function fallbackCopy(done){ const ta = document.createElement('textarea'); ta.value = W.prompt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch(e){} document.body.removeChild(ta); }
+function sharePrompt(){
+  if (navigator.share){ navigator.share({text: W.prompt}).catch(() => {}); }
+  else { copyPrompt(); }
+}
+function openAI(url){ copyPrompt(); setTimeout(() => window.open(url, '_blank'), 400); }
+function saveCurrent(){
+  histSave({id:'p' + Date.now(), date:new Date().toISOString().slice(0, 10), lang:LANG, domain:W.domain, task:W.task, idea:W.idea, state:{tone:W.tone, format:W.format, length:W.length, outlang:W.outlang, extra:W.extra}, prompt:W.prompt, title:W.idea.slice(0, 60)});
+  toast(tr('saved'));
+}
+function openHist(id){
+  const x = hist().find(h => h.id === id); if (!x) return;
+  if (x.lang && x.lang !== LANG){ LANG = x.lang; localStorage.setItem('slhps_lang', LANG); document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr'; }
+  W = {idea:x.idea, domain:x.domain, task:x.task, tone:x.state.tone, format:x.state.format, length:x.state.length, outlang:x.state.outlang, extra:x.state.extra || '', prompt:x.prompt};
+  VIEW = {v:'result'}; render();
+}
+/* ================= BOOT ================= */
+document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+applyTheme(); render();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

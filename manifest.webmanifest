@@ -1,0 +1,15 @@
+{
+  "name": "SLH Prompt Studio",
+  "short_name": "Prompt Studio",
+  "description": "Idea in 2-3 words -> professional structured prompt (AR/FR)",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "dir": "auto",
+  "lang": "ar",
+  "background_color": "#14161a",
+  "theme_color": "#C8102E",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
