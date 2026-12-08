@@ -1,14 +1,14 @@
 # SPEC — SLH Prompt Studio (working name, changeable)
-Version 1.4 · 2026-12-08 · supersedes 1.3, adds the 17:47 copyright + publishing approval
+Version 1.5 · 2026-12-08 · supersedes 1.4, removes the personal assistant name (neutral wording)
 
 ## 1. Goal
 A free, installable web app (PWA). The Coach types his idea in 2-3 WORDS ONLY.
 The app outputs a complete, professional prompt built on AI-prompting best practices:
 Role, Mission/Goal, Context, Constraints, Output format, Quality checks — in Arabic or French.
-He then pastes that prompt to SARA (his Instinct assistant, the "general manager"),
+He then pastes that prompt to his AI assistant,
 who understands, executes and reports back as usual.
 
-## 2. The AI is Sara, not the app
+## 2. The AI is the receiving assistant, not the app
 No AI model runs inside the app (no paid API, no keys, no secrets). The app is a
 TEMPLATE ENGINE: it detects the field from the idea's keywords and fills a rigorous
 structure with sensible professional defaults, plus a few optional one-tap quick
@@ -19,7 +19,7 @@ The app does NOT think and does NOT understand like a real model. It:
 - CAN: recognize the field from keywords, apply the company-standard structure,
   pick professional defaults, produce consistent prompts in seconds, work offline.
 - CANNOT: judge ambiguous ideas, invent missing facts correctly, or adapt beyond
-  its templates. When the idea is unclear, the prompt asks Sara one clarifying
+  its templates. When the idea is unclear, the prompt asks one clarifying
   question instead of guessing. A short "How it works" note states this in the app.
 
 ## 4. Differentiators vs existing prompt-generator apps
@@ -28,7 +28,7 @@ The app does NOT think and does NOT understand like a real model. It:
 2. Ready domain packs for football coaching and club management: training plans,
    match analysis, match reports, parents communication, video scripts — one tap.
 3. Every generated prompt ends with a "quality check" AND a "what I will return"
-   section, so Sara's answer shape is fixed by the prompt itself.
+   section, so the assistant's answer shape is fixed by the prompt itself.
 4. Team standards: saved prompts export as a shared pack file (JSON) that members
    import into their app — everyone generates from the same structures. No server
    needed; the pack travels over WhatsApp.
@@ -46,10 +46,10 @@ The app does NOT think and does NOT understand like a real model. It:
 1. Home: one input ("your idea in 2-3 words") + Generate.
 2. Detection: keyword sets (AR + FR + Tunisian latin variants) pick the domain
    (10 fields) and the task type (8). Fallback: general field; the generated prompt
-   then asks Sara to confirm the angle.
+   then asks the assistant to confirm the angle.
 3. Result: the complete structured prompt, a quality/completeness gauge, and
    optional quick refinements (one tap, prompt updates live).
-4. Actions: Copy · Share (to WhatsApp → Sara) · Open ChatGPT/Claude/Gemini.
+4. Actions: Copy · Share (system share sheet) · Open ChatGPT/Claude/Gemini.
 5. Extras: 6 ready templates as one-tap starters; local history (device only).
 
 ## 5b. Branding & publishing (approved 17:47, this app only)
@@ -80,7 +80,7 @@ The prompts pull the MAXIMUM out of the AI that receives them. Concretely: every
 generated prompt carries the complete best-practice skeleton with no empty core
 section (specific expert role, directive + objective, context slot, constraints,
 precise output format, quality checks, and the "what I will return" contract),
-in clean AR or FR, so Sara or any model has everything needed for a top-quality
+in clean AR or FR, so any model has everything needed for a top-quality
 answer on the first pass.
 
 ## 10. Acceptance checks (verified in Chrome before delivery)
