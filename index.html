@@ -354,7 +354,7 @@ function renderHome(app){
     <div class="bar"><button class="btn o" onclick="exportPack()">⇪ ${tr('export_pack')}</button><button class="btn o" onclick="document.getElementById('impf').click()">⇩ ${tr('import_pack')}</button></div>
     <input type="file" id="impf" accept=".json,application/json" style="display:none" onchange="importPack(event)">
     <div class="sec"><h3>${tr('history')}</h3>${h.length ? `<div class="hist">${h.map(x => `<div class="hitem" onclick="openHist('${x.id}')"><div class="t"><b>${esc(x.title)}</b><small>${esc(domainName(x.domain))} · ${esc(taskName(x.task))} · ${x.date}</small></div><button class="del" onclick="event.stopPropagation();if(confirm(tr('confirm_del')))histDel('${x.id}')">✕</button></div>`).join('')}</div>` : `<div class="note">${tr('no_history')}</div>`}</div>
-    <div class="note">${tr('install')}<br>${tr('foot')}<br><br>${COPYRIGHT}</div></div>`;
+    <div class="note">${tr('install')}<br>${tr('foot')}<br><br><img class="sh-copyright-mark" src="./sh-copyright.png" width="24" height="24" alt="" style="display:inline-block;vertical-align:middle;margin-inline-end:6px;border-radius:4px;object-fit:contain"> ${COPYRIGHT}</div></div>`;
 }
 function domainName(id){ const d = DOMAINS.find(x => x.id === id); return d ? (LANG === 'ar' ? d.ar : d.fr) : id; }
 function taskName(id){ const t = TASKS.find(x => x.id === id); return t ? (LANG === 'ar' ? t.ar : t.fr) : id; }

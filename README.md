@@ -24,4 +24,4 @@ Application web gratuite, installable sur téléphone (hors ligne après la prem
 Ouvrez le lien, écrivez votre idée, copiez le prompt et envoyez-le à votre assistant.
 Pour l'installer : menu du navigateur → « Ajouter à l'écran d'accueil ».
 
-© 2026 SH
+<img src="./sh-copyright.png" width="24" height="24" alt=""> © 2026 SH
